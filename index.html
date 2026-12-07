@@ -74,7 +74,7 @@
 #peek-banner b{color:#FFD34D;font-weight:700}
 #peek-banner button{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#C9C7E8;font-size:16px;min-width:44px;min-height:44px;cursor:pointer}
 </style>
-<div id="peek-banner" role="note">תצוגת ניסיון פרטית של ניצוץ בדפדפן • <b>לא נשמר ולא נשלח שום מידע</b> • המידע נשמר רק בדפדפן שלך<button type="button" aria-label="סגירת הבאנר" onclick="try{localStorage.setItem('peek.bannerOff','1')}catch(e){}this.parentNode.remove()">✕</button></div>
+<div id="peek-banner" role="note">תצוגת ניסיון פרטית של ניצוץ בדפדפן • המידע נשמר רק בדפדפן שלך ו<b>לא נשלח לשום מקום</b><button type="button" aria-label="סגירת הבאנר" onclick="try{localStorage.setItem('peek.bannerOff','1')}catch(e){}this.parentNode.remove()">✕</button></div>
 <script>try{if(localStorage.getItem('peek.bannerOff'))document.getElementById('peek-banner').remove();}catch(e){}</script>
 
 </body>
