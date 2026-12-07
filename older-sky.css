@@ -1,0 +1,12 @@
+body.older{background:linear-gradient(180deg,#bfe5fb 0%,#8fcdf3 100%) fixed;background-color:#9fd3f5;color:#192b41}
+body.older #app{background:transparent;position:relative;z-index:1;padding-bottom:112px}
+
+
+body.older .topbar h1{flex:1;min-width:0;white-space:nowrap;font-size:clamp(13px,4vw,18px);margin:0;padding:4px 0}body.older .topbar{align-items:center;min-height:56px}
+
+#skyband{display:none;position:fixed;left:0;right:0;bottom:0;height:130px;z-index:0;pointer-events:none;overflow:hidden;direction:ltr}
+body.older #skyband{display:block}
+#skyband span{position:absolute;white-space:nowrap;font:italic bold 18px/26px Georgia,"Times New Roman",serif;color:#fff;text-shadow:0 0 2px #3a8fd0,0 0 2px #3a8fd0,0 1px 3px rgba(58,143,208,.6);opacity:0;animation:skyf 13s ease-in-out infinite}
+@keyframes skyf{0%,100%{opacity:0}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){#skyband span{animation:none;opacity:1}}
+body.older .topbar>b{flex:1;min-width:0;white-space:nowrap;font-size:clamp(13px,3.9vw,17px);text-align:center;padding:0 4px}body.older .topbar>.iconbtn,body.older .topbar>.btn{white-space:nowrap;padding-left:10px;padding-right:10px}

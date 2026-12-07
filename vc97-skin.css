@@ -1,0 +1,129 @@
+/* vc97 unified look: restyle only, no behavior change. Navy base, orange primary, 44px targets. */
+body:not(.older){background:#1c1a4f;color:#f1f0ff}
+#app{max-width:480px;padding:14px 16px 96px}
+body:not(.older) h1,body:not(.older) h2,body:not(.older) h3{color:#fff}
+body:not(.older) .small,body:not(.older) small{color:#d6d3f7;opacity:1}
+body:not(.older) #app .card{background:#2a2766;color:#f1f0ff;border-radius:18px;box-shadow:none}
+body:not(.older) #app .card .small,body:not(.older) .card small{color:#d6d3f7}
+#app .btn{min-height:48px;border-radius:16px}
+body:not(.older) #app .btn.primary{background:#ff8a4a;color:#1c1a4f;box-shadow:none}
+body:not(.older) #app .btn.primary .small{color:#1c1a4f}
+body:not(.older) #app .btn.secondary{background:transparent;color:#fff;border:2px solid #8a82ff}
+body:not(.older) #app .iconbtn{min-height:44px;min-width:44px;background:#2a2766;color:#fff;border-radius:14px}
+body:not(.older) #app .opt{min-height:52px;background:#fff;color:#1c1a4f;border-radius:14px;box-shadow:none}
+body:not(.older) #app .opt.correct{background:#e1f7e8;border-color:#2f9e44}
+body:not(.older) #app .opt.wrong{background:#fde8e8;border-color:#e03131}
+body:not(.older) #app .qcard{background:#2a2766;color:#fff}
+body:not(.older) #app .passage{background:#2a2766;color:#f1f0ff}
+body:not(.older) #app .progress25,body:not(.older) #app .card.center,body:not(.older) #app .card.explain{background:#2a2766;color:#f1f0ff}
+body:not(.older) #app .side28 button,body:not(.older) #app .side28 a{min-height:44px;background:#2a2766;color:#fff;border:1px solid #8a82ff;border-radius:14px}
+body:not(.older) #app .btn.secondary{background:transparent;color:#fff}
+body:not(.older) #app .topbar b{color:#fff}
+body:not(.older) #app .progress25 *{color:#f1f0ff}
+body:not(.older) #app .gamecard,body:not(.older) #app .lab14card{background:#2a2766;color:#f1f0ff;border:2px solid #8a82ff;border-radius:18px;min-height:56px}
+body:not(.older) #app .gamecard *{color:inherit}
+body:not(.older) #app .progress25 button{background:#2a2766;color:#fff;border:1px solid #8a82ff;border-radius:14px;min-height:44px}
+body:not(.older) #app .progress25 button *{color:#fff}
+/* real switches for existing checkboxes (same input, same behavior) */
+#app input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:30px;border-radius:15px;background:#5b55b8;position:relative;flex:none;border:0;outline-offset:3px;transition:background .15s}
+#app input[type=checkbox]::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:12px;background:#fff;transition:right .15s}
+#app input[type=checkbox]:checked{background:#2fb764}
+#app input[type=checkbox]:checked::after{right:25px}
+#app input[type=range]{min-height:44px;accent-color:#ff8a4a}
+body:not(.older) #app label{color:#f1f0ff}
+#vc97-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;justify-content:space-around;background:#14123d;border-top:1px solid #3b3790;padding:4px 0 max(4px,env(safe-area-inset-bottom))}
+#vc97-nav button{flex:1;min-height:48px;background:none;color:#d6d3f7;font-size:14px;font-weight:700;border-radius:12px}
+#vc97-nav button.on{color:#ff8a4a}
+body.vc97-hasnav #app{padding-bottom:96px}
+body:not(.older) #app .welcome14,body:not(.older) #app .welcome14 *,body:not(.older) #app .entry14,body:not(.older) #app .entry14 *{color:#f1f0ff}
+#app .welcome14 .icon,#app .welcome14 svg{opacity:1}
+/* home: light first screen */
+#app.vc97-home .progress25,#app.vc97-home .today28,#app.vc97-home .welcome14,#app.vc97-home > .btn:not(.vc97-keep){display:none}
+#app.vc97-home .entry14 button[onclick^="goGames"]{display:none}
+.vc97-set-more{margin-top:12px;background:#2a2766;border-radius:18px;padding:6px 12px}.vc97-set-more .btn{margin:6px 0;min-height:48px}.vc97-set-name .vc97-name-l{font-size:0;margin:0}.vc97-set-name .vc97-name-i{margin-top:0}
+.vc97-ach-more{margin-top:12px;background:#2a2766;border-radius:18px;padding:6px 12px}
+.vc97-more-h{font-weight:800;color:#fff;padding:8px 2px}
+.vc97-ach-more .btn{margin:6px 0;min-height:48px}
+#app .side28 button.vc97-gear{font-size:0;width:44px;min-width:44px;padding:0}
+#app .side28 button.vc97-gear::before{content:"⚙";font-size:20px;color:#fff}
+.vc97-banner{margin:12px 0;background:#2a2766;border-radius:18px;padding:12px}
+.vc97-banner b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.vc97-banner-row{display:flex;gap:8px}
+.vc97-banner-row .btn{flex:1;margin:4px 0;min-height:48px;font-size:15px}
+.vc97-tip{margin:12px 0;background:#2a2766;border-radius:18px;padding:14px;color:#f1f0ff;font-size:15px;line-height:1.5;border-right:4px solid #ff8a4a}
+.vc97-hide{display:none !important}
+#app .progress25{display:none}
+body.vc97-ach #app .progress25{display:block}
+#app .topbar.vc97-tb{position:relative;display:flex;align-items:center;gap:8px}
+#app .topbar.vc97-tb b{flex:1;text-align:center}
+.vc97-menu{position:absolute;left:0;top:52px;z-index:60;background:#2a2766;border:1px solid #8a82ff;border-radius:14px;padding:6px;min-width:170px}
+.vc97-mi{display:block;width:100%;min-height:48px;background:none;color:#fff;font-size:16px;font-weight:700;text-align:right;padding:0 12px;border-radius:10px}
+body.vc97-homebody{display:flex;flex-direction:column;min-height:100vh}
+body.vc97-homebody #app{order:1}
+body.vc97-homebody #local-avatar-space-current{order:2;width:100%}
+.vc97-tip,.vc97-banner{display:none}
+#app .topbar.vc97-tb{gap:8px}
+body.vc97-homebody #app{width:100%;max-width:480px;align-self:center}
+#app .vc97-hello{font-size:26px;font-weight:700;color:#fff;text-align:center;margin:6px 0 4px}
+#app .vc97-wallet{display:flex;justify-content:center;gap:12px;margin:0 0 10px}
+#app .vc97-wallet span{background:#2a2766;color:#f1f0ff;border:1px solid #8a82ff;border-radius:14px;padding:8px 16px;font-size:17px}
+#app .vc97-wallet b{color:#ffd166;margin-inline-start:4px}
+
+.vc97-modal{position:fixed;inset:0;background:rgba(10,8,40,.82);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}
+.vc97-modal .vc97-namebox{background:#2a2766;border:1px solid #8a82ff;border-radius:18px;padding:18px;width:100%;max-width:380px;color:#fff}
+.vc97-namebox .vc97-name-l{display:block;font-size:20px;font-weight:700;margin-bottom:8px}
+.vc97-namebox .vc97-name-i{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;font-size:20px;border-radius:12px;border:1px solid #8a82ff;background:#14123d;color:#fff}
+.vc97-namebox .btn{width:100%;margin-top:8px}
+#app button.pathstop small,#app button.pathstop .small,#app button.pathstop *{color:#3b3a63}
+#app button.pathstop.locked small,#app button.pathstop.locked *{color:#4a4f66}
+#app button.topic .small,#app button.topic small{color:#4a4580}
+#app .gamepic span{color:#3b3a63}
+
+/* vc99 grade 7 home: same structure as grade 2-3; own colours kept */
+#app.vc97-home .entry14 button.vc99-dup{display:none}
+body.older #app.vc97-home > .card.center{display:none}
+#app.vc97-home .entry14 button.btn.primary,#app.vc97-home .entry14 button.btn.primary *{color:#1c1a4f}
+
+
+/* vc99 grade 7 keeps its own light sky-blue look (older-sky.css, experience14.css); only sizes and the new home structure apply */
+body.older #app .iconbtn{min-height:44px;min-width:44px;border-radius:14px}
+body.older #app .opt{min-height:52px;border-radius:14px}
+body.older #app .gamecard,body.older #app .lab14card{min-height:56px;border-radius:18px}
+body.older #app .card{border-radius:18px}
+body.older #app .btn.primary{background:#2563eb;color:#fff;box-shadow:none}
+body.older #app .btn.primary *,body.older #app .btn.primary .small{color:#fff}
+body.older #app .btn.secondary{background:#fff;color:#1d4ed8;border:2px solid #2563eb}
+body.older #app .vc97-hello{color:#14335c}
+body.older #app .vc97-wallet span{background:#fff;color:#192b41;border:1px solid #7fb8e6}
+body.older #app .vc97-wallet b{color:#9a5b00}
+body.older #app.vc97-home .entry14 button.btn.primary,body.older #app.vc97-home .entry14 button.btn.primary *{color:#fff}
+body.older #app .side28 button,body.older #app .side28 a{min-height:44px;background:#fff;color:#192b41;border:1px solid #7fb8e6;border-radius:14px}
+body.older #app .topbar b{color:#14335c}
+body.older #app label{color:#192b41}
+body.older #app .progress25{background:#fff;color:#192b41}
+body.older #vc97-nav{background:#fff;border-top:1px solid #7fb8e6}
+body.older #vc97-nav button{color:#35557a}
+body.older #vc97-nav button.on{color:#1d4ed8}
+body.older .vc97-set-more,body.older .vc97-ach-more{background:#fff}
+body.older .vc97-more-h{color:#14335c}
+body.older .vc97-menu{background:#fff;border-color:#7fb8e6}
+body.older .vc97-mi{color:#14335c}
+body.older .vc97-modal .vc97-namebox{background:#fff;color:#14335c;border-color:#7fb8e6}
+body.older .vc97-namebox .vc97-name-i{background:#fff;color:#14335c;border-color:#7fb8e6}
+body.older #app input[type=checkbox]{background:#9bb4cf}
+body.older.vc97-hasnav #skyband{bottom:58px}
+body.older #app .topbar>b{white-space:normal;font-size:clamp(12px,3.5vw,15px);line-height:1.25;overflow-wrap:anywhere}
+#skyband span{direction:ltr;unicode-bidi:isolate}
+
+.vc99-praise{margin:0 0 8px;font-size:18px;line-height:1.4}.vc99-praise b{color:inherit}
+.card.explain.ok .vc99-praise + b{display:none}
+
+/* vc100: "what to practice now" button, smaller outlined third entry on home */
+#app .vc100-next{display:block;width:100%;box-sizing:border-box;margin:10px 0 6px;padding:10px 14px;min-height:0;background:transparent;border:2px solid #6d56dc;border-radius:16px;color:#fff;text-align:center;font-size:17px;line-height:1.3}
+#app .vc100-next b{display:block;font-size:17px}
+#app .vc100-next .small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:inherit;opacity:.9}
+body.older #app .vc100-next{border-color:#2563eb;color:#14335c;background:rgba(255,255,255,.6)}
+
+/* vc101: ring on every planet orb (kids) */
+.planet .orb:not(.ring)::before{content:'';position:absolute;top:50%;left:50%;width:96px;height:26px;border:4px solid rgba(255,255,255,.5);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.planet .orb[style*="width:52px"]::before{width:78px;height:21px;border-width:3px}

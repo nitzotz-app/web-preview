@@ -1,0 +1,2 @@
+/* tablet pass: phone layout untouched below 768px wide or 600px high */
+@media (min-width:768px) and (min-height:600px){ body #app{max-width:680px} }

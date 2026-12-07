@@ -1,0 +1,15 @@
+/* Compact parent entry. Never reads, migrates or uploads offline progress. */
+(function(root){'use strict';
+function enabled(){if(typeof root.GaonPracticeFiles?.savePdf!=='function')return false;try{return root.prompt('gaon-parent-account78','available')==='parent-account78-ready';}catch(e){return false;}}
+function open(){if(enabled())root.prompt('gaon-parent-account78','open');}
+function nickname(value){if(typeof value!=='string'||value.length>254||value.includes('@')||/[\u0000-\u001f\u007f]/.test(value))return '';return value.replace(/[\u202a-\u202e\u2066-\u2069]/g,'').trim();}
+function banner(){if(!enabled()||document.getElementById('accountEntry117'))return;const app=document.getElementById('app');if(!app)return;
+ const bar=document.createElement('nav');bar.id='accountEntry117';bar.setAttribute('aria-label','חשבון הורים');bar.style.cssText='max-width:960px;margin:4px auto;padding:4px 8px;box-sizing:border-box;display:flex;gap:8px;align-items:center;direction:rtl;min-height:44px';
+ const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','פתיחת חשבון ההורים');button.title='חשבון הורים';button.style.cssText='width:44px;height:44px;min-width:44px;padding:9px;margin:0;border:1px solid #6d56dc;border-radius:50%;background:#fff;color:#5940bd;display:grid;place-items:center;cursor:pointer';button.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';button.onclick=open;
+ const label=document.createElement('span');label.dataset.accountLabel='true';label.style.cssText='font-size:14px;line-height:1.4;overflow-wrap:anywhere;min-width:0';label.setAttribute('role','status');bar.append(button,label);app.before(bar);
+}
+function refresh125(){const bar=document.getElementById('accountEntry117');if(!bar)return;const label=bar.querySelector('[data-account-label]');label.textContent='';const button=bar.querySelector('button');button.title='חשבון הורים';try{const raw=root.prompt('gaon-parent-account78','status125');if(!raw)return;const status=JSON.parse(raw),name=nickname(status.displayName);if(status.phase==='verified'&&name){label.append(document.createTextNode('מחובר: '));const bdi=document.createElement('bdi');bdi.dir='auto';bdi.textContent=name;label.append(bdi);button.title='פתיחת חשבון ההורים';}else if(status.phase==='saved'||status.phase==='verified'){label.textContent=name?'שמור: '+name:'חשבון שמור';button.title='פתיחת החשבון ובדיקת החיבור';}else if(status.phase==='unavailable'){button.title='פתיחת החשבון - החיבור לא אומת';}}catch(e){}}
+root.GaonAccountEntry117={mount:banner,open,refresh125};banner();refresh125();
+root.setInterval(()=>{if(document.visibilityState==='visible')refresh125();},10000);
+if(typeof root.goParents==='function'){const old=root.goParents;root.goParents=function(){old();banner();refresh125();};}
+})(window);

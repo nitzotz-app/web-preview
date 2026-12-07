@@ -1,0 +1,1 @@
+(function(){var st=document.createElement('style');st.textContent='#accountEntry117{max-width:none!important;margin:0!important;direction:ltr!important;justify-content:flex-start!important;padding:max(2px,env(safe-area-inset-top)) 12px 2px!important;min-height:44px}#accountEntry117 [data-account-label]{direction:rtl}';document.head.appendChild(st);})();

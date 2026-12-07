@@ -1,0 +1,23 @@
+/* Development-only transport. Never automatically uploads shared-device history.
+ * Tokens stay in memory. Not referenced by index.html or any release build.
+ */
+(function(root){'use strict';
+const URL='https://YOUR_SUPABASE_PROJECT_REF.supabase.co',KEY='sb_publishable_YOUR_PUBLISHABLE_KEY';
+const id=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v)}
+function sameEvent(a,b){return Object.keys(a).every(k=>k==='occurred_at'?Date.parse(a[k])===Date.parse(b[k]):canonical(a[k])===canonical(b[k]))}
+function make(){let session=null,epoch=0,active=null;const pending=new Map();
+async function api(path,{method='GET',body,publicAuth=false}={}){const generation=epoch,token=publicAuth?KEY:session?.access_token;if(!token)throw Error('signed out');const res=await fetch(URL+path,{method,headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});const out=await res.json().catch(()=>null);if(generation!==epoch)throw Error('session changed');if(!res.ok){const e=Error('request failed '+res.status);e.status=res.status;throw e}return out}
+async function login(email,password){if(!/^qa-(parent-[ab]|child-a)@test\.invalid$/.test(email))throw Error('synthetic QA accounts only');logout();const got=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password},publicAuth:true});if(!id.test(got?.user?.id)||!got.access_token)throw Error('invalid auth response');session=got;return {id:got.user.id}}
+function logout(){epoch++;session=null;active=null;pending.clear()}
+async function profiles(){const rows=await api('/rest/v1/gaon_children?select=id,nickname,track&order=id');if(!Array.isArray(rows))throw Error('invalid profiles');return rows}
+async function select(child){if(!id.test(child))throw Error('invalid child');const all=await profiles();if(!all.some(c=>c.id===child))throw Error('not linked');active=child;pending.clear();return snapshot()}
+async function snapshot(){if(!active)throw Error('select child');const selected=active,data=await api('/rest/v1/rpc/gaon_snapshot',{method:'POST',body:{p_child_id:selected}});if(selected!==active||data?.child_id!==active||data.complete!==true||data.protocol!=='full-snapshot-v1'||!Array.isArray(data.events)||data.events.some(e=>e.child_id!==active))throw Error('invalid snapshot');return data.events}
+function recordSynthetic(answer,question='synthetic-connectivity-only',mode='practice'){if(!session||!active)throw Error('select child');if(!answer||typeof answer!=='object'||Array.isArray(answer)||JSON.stringify(answer).length>2000)throw Error('invalid answer');if(typeof question!=='string'||!question.length||question.length>128||!['practice','assessment'].includes(mode))throw Error('invalid event');const event={event_id:crypto.randomUUID(),child_id:active,actor_id:session.user.id,question_id:question,mode,answer:JSON.parse(JSON.stringify(answer)),occurred_at:new Date().toISOString()};pending.set(event.event_id,event);return event.event_id}
+async function sync(){for(const [key,event] of [...pending]){try{await api('/rest/v1/gaon_events',{method:'POST',body:event})}catch(e){if(e.status!==409)throw e;const found=await api('/rest/v1/gaon_events?event_id=eq.'+encodeURIComponent(key)+'&select=*');if(!Array.isArray(found)||found.length!==1||!sameEvent(event,found[0]))throw Error('duplicate conflict')}pending.delete(key)}return snapshot()}
+async function createProfile(nickname,track){if(typeof nickname!=='string'||nickname.length<1||nickname.length>32||!['kids','older'].includes(track))throw Error('invalid profile');if(!session)throw Error('signed out');return api('/rest/v1/gaon_children',{method:'POST',body:{parent_id:session.user.id,nickname,track}})}
+async function issueLink(child){if(!id.test(child))throw Error('invalid child');return api('/rest/v1/rpc/gaon_issue_link',{method:'POST',body:{p_child_id:child}})}
+async function redeemLink(token){if(typeof token!=='string'||!/^[0-9a-f]{48}$/.test(token))throw Error('invalid link');return api('/rest/v1/rpc/gaon_redeem_link',{method:'POST',body:{p_token:token}})}
+return {login,logout,profiles,select,snapshot,recordSynthetic,sync,createProfile,issueLink,redeemLink,pending:()=>pending.size};}
+root.GaonSyntheticCloud22={make,canonical,sameEvent};
+})(typeof window!=='undefined'?window:globalThis);

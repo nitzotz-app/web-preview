@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="file:///downloads/gifted-quiz-app/www/style.css"></head>
+<body><div id="app"></div>
+<script src="file:///downloads/gifted-quiz-app/www/data.js"></script>
+<script src="file:///downloads/gifted-quiz-app/www/app.js"></script>
+<script>
+const FLOW = (new URLSearchParams(location.search)).get('flow') || 'welcome';
+const errs = [];
+window.onerror = (m) => errs.push(m);
+setTimeout(() => {
+  try {
+    if (FLOW === 'kids-home') { goTrack('kids'); }
+    else if (FLOW === 'older-home') { goTrack('older'); }
+    else if (FLOW === 'lesson') { goTrack('kids'); goTopic('סדרות'); }
+    else if (FLOW === 'practice') { goTrack('kids'); goTopic('דפוסים'); S.slide = 99; goPractice(0); }
+    else if (FLOW === 'answer') { goTrack('kids'); goTopic('חשבון'); S.slide = 99; goPractice(0); const q = BANK.find(b=>b.id===S.session.qs[0]); answer(q.answer, 0, 6, false); }
+    else if (FLOW === 'summary') { goTrack('kids'); goTopic('חשבון'); S.slide = 99; goPractice(0); S.session.right = 5; finishRound(6, false); }
+    else if (FLOW === 'sim') { goTrack('older'); goTest(); }
+    else if (FLOW === 'older-practice') { goTrack('older'); goTopic('אנלוגיות'); S.slide = 99; goPractice(0); }
+  } catch(e) { errs.push(String(e)); }
+  setTimeout(() => { document.title = errs.length ? 'ERRS:' + errs.join(';') : 'CLEAN'; }, 200);
+}, 100);
+</script></body></html>

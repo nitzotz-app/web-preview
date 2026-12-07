@@ -1,0 +1,1 @@
+(function(root){'use strict';const b=document.createElement('button');b.dataset.parentBack78='1';b.className='btn secondary';b.textContent='חזרה לאפליקציה המקומית';b.onclick=()=>root.prompt('gaon-owner-home76','');document.body.insertBefore(b,document.body.firstChild);})(window);

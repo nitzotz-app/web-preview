@@ -1,0 +1,78 @@
+/* vc109 palette A ("calm night"). One place for every role color. Loaded last. Owner-approved renders 2026-11-26 19:13. Wrong answers use amber, never red. */
+:root{--bg:#161838;--surface:#23264F;--text:#F4F1FF;--text-muted:#B9B7DB;--primary:#FF8A3D;--on-primary:#1A1530;--secondary:#7FA2FF;--accent:#FFD34D;--nav-bg:#10122c;--ok:#3DD68C;--ok-bg:#DDF7E9;--warn:#E08A00;--warn-bg:#FFF0D6;--warn-border:#C46A00;--opt-bg:#ECE8F7;--opt-text:#161838;--ink:#232733;--ink-soft:#4A4A68;--ink-deep:#1D1A3A;--white:#FFFFFF;--sel-bg:#CABDFF;--sel-border:#7950F2;--no:#FF6B6B;--chip-on:#1E7A46;--chip-off:#4B5263}
+body{background:var(--bg)!important;color:var(--text)!important}
+body #app .card,body #app .qcard,body #app .passage,body #app .iconbtn,body #app .vc97-ach-more,body #app .vc97-wallet span,body #app .side28 button{background:var(--surface)!important;color:var(--text)!important}
+body #app .card .small,body #app .qcard .small,body #app .btn.secondary .small,body #app .topbar .small,body #app .passage .small,body #app .vc97-tip .small{color:var(--text-muted)!important}
+body #app .btn.primary{background:var(--primary)!important;color:var(--on-primary)!important}
+body #app .btn.secondary{background:transparent!important;color:var(--text)!important;border:2px solid var(--secondary)!important}
+body #app .vc97-wallet b{color:var(--accent)!important}
+#vc97-nav{background:var(--nav-bg)!important}#vc97-nav button.on{color:var(--primary)!important}
+body.older #app .card,body.older #app .qcard{background:var(--surface)!important}
+body.older h1,body.older h2,body.older h3,body.older #app .topbar b,body.older #app .vc97-hello,body.older #app label,body.older #app .card h3,body.older #app .card b,body.older #app .card span:not(.small){color:var(--text)!important}
+body.older #app .btn.primary,body.older #app .btn.primary *{color:var(--on-primary)!important}
+body.older #app .btn.secondary{color:var(--text)!important;background:transparent!important;border:2px solid var(--secondary)!important}
+body.older #app .iconbtn,body.older #app .side28 button{background:var(--surface)!important;color:var(--text)!important}
+body.older #app .vc97-wallet span{background:var(--surface)!important;color:var(--text)!important}
+body.older #app .topbar b{font-size:18px!important}body.older .vc97-set-more,body.older .vc97-ach-more{background:var(--surface)!important}body.older .vc97-set-more *{color:var(--text)!important}body.older #vc97-nav{background:var(--nav-bg)!important}body.older #vc97-nav button{color:var(--text-muted)!important}body.older #vc97-nav button.on{color:var(--primary)!important}
+
+body #app .btn.primary .small,body #app .btn.primary small,body #app .btn.primary *{color:var(--on-primary)!important}
+/* sweep fixes: older .small on the dark screen, dark text on white game chips */
+body.older #app .small,body.older #app p.small{color:var(--text-muted)!important}
+body #app .mgitem,body #app .mgscore,body #app .seqbox,body #app .badge,body #app .stage:not(.done),body #app .rainpic>span:not(.ticon){color:var(--ink)!important}
+/* answer states, both tracks (same specificity, order matters: base, selected, correct, wrong) */
+body #app .opt,body.older #app .opt{background:var(--opt-bg)!important;color:var(--opt-text)!important}
+body #app .opt:disabled,body.older #app .opt:disabled{color:var(--opt-text)!important;opacity:1!important}
+body #app .opt.selected,body.older #app .opt.selected{background:var(--sel-bg)!important;border:4px solid var(--sel-border)!important;color:var(--opt-text)!important}
+body #app .opt.correct,body.older #app .opt.correct{background:var(--ok-bg)!important;border:3px solid var(--ok)!important;color:var(--opt-text)!important}
+body #app .opt.wrong,body.older #app .opt.wrong{background:var(--warn-bg)!important;border:3px dashed var(--warn-border)!important;color:var(--opt-text)!important}
+body #app .opt .small,body #app .pathstop .small{color:var(--ink-soft)!important}
+/* pattern answer buttons (108): outline only, white caption/shapes, green or coral border, 4px after answer, unchosen dimmed */
+body #app .btn.secondary.vc108-ok,body.older #app .btn.secondary.vc108-ok{background:transparent!important;color:var(--white)!important;border:4px solid var(--ok)!important}
+body #app .btn.secondary.vc108-no,body.older #app .btn.secondary.vc108-no{background:transparent!important;color:var(--white)!important;border:4px solid var(--no)!important}
+body #app .vc108-ic button.btn.secondary:disabled:not(.vc108-ok):not(.vc108-no){opacity:.45!important}
+/* podium orange chips keep dark text (sweep fix) */
+html body #app .pd108-mine.pd108-mine,html body #app .pd108-mine.pd108-mine *,html body.older #app .pd108-mine.pd108-mine *,html body #app .pd108-own.pd108-own,html body #app .pd108-own.pd108-own *,html body.older #app .pd108-own.pd108-own *{color:#fff!important}
+/* settings chips (owner-approved 20:08): contrast fix */
+body #app .vc105-state[style*="31, 157, 85"]{background:var(--chip-on)!important}
+body #app .vc105-state[style*="107, 114, 128"]{background:var(--chip-off)!important;color:var(--white)!important}
+/* stage C: disabled buttons look disabled (dashed 3:1+ border), keyboard focus ring visible on navy and on light */
+body #app .btn.primary:disabled:not(.vc108-ok):not(.vc108-no){background:#4A4E85!important;color:#E4E2F7!important;border:2px dashed #8A8FC4!important}
+body #app .btn.secondary:disabled:not(.vc108-ok):not(.vc108-no){background:transparent!important;color:#C9C7E8!important;border:2px dashed #8A8FC4!important}
+body #app button:focus-visible,body #app a:focus-visible,body #app summary:focus-visible,body #app select:focus-visible,#vc97-nav button:focus-visible{outline:3px solid #FFD34D!important;outline-offset:3px!important;box-shadow:0 0 0 6px #161838!important}
+/* stage C: one orange per screen on home: Exams is a secondary (outline) button, the main learning button stays the only orange */
+body #app .btn.vc97-exams,body.older #app .btn.vc97-exams{background:transparent!important;color:var(--text)!important;border:2px solid var(--secondary)!important}
+body #app .btn.vc97-exams *,body.older #app .btn.vc97-exams *{color:var(--text)!important}
+body #app .btn.vc97-exams .small{color:var(--text-muted)!important}
+/* stage D (older track): background formulas dimmed so they never compete with content */
+body.older #skyband{opacity:.35}
+body #app .btn.primary:disabled:not(.vc108-ok):not(.vc108-no) *,body.older #app .btn.primary:disabled:not(.vc108-ok):not(.vc108-no) *{color:#E4E2F7!important}
+
+body #app .card.explain,body #app .card.explain b,body #app .card.explain li,body #app .card.explain p,body #app .card.explain .teaching-copy,body #app .card.explain summary{color:var(--text)!important}body #app .card.explain .small{color:var(--text-muted)!important}
+body #app .card.explain details.vc109-more{margin:10px 0 0;padding:0 12px;background:transparent!important;color:var(--text)!important;border:2px solid var(--secondary);border-radius:16px}body #app .vc109-more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;color:var(--text)!important;font-weight:700;font-size:17px;list-style:none}body #app .vc109-more summary::-webkit-details-marker{display:none}body #app .vc109-more[open] summary{border-bottom:1px solid var(--text-muted)}
+body #app .vc109-more summary::after{content:"\25BE";margin-inline-start:8px;font-size:18px}body #app .vc109-more[open] summary::after{content:"\25B4"}
+
+body #app .vc109-accwrap{padding:4px 12px!important;margin:8px 0!important}body #app .vc109-accwrap>h2,body #app .vc109-accwrap>h3{display:none!important}body #app details.vc109-acc{margin:0;padding:0;border:0!important;background:transparent!important}body #app details.vc109-acc>summary{justify-content:space-between;text-align:start;font-size:18px;min-height:44px}body #app details.vc109-acc[open]>summary{margin-bottom:8px}
+body #app .card.small .vc109-acc>summary,body #app details.vc109-acc>summary{opacity:1!important}
+
+body #app #opts.vc109-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}body #app #opts.vc109-grid .opt{margin:0;min-height:56px}
+
+body #app .vc105-gender>p:first-of-type{color:var(--text)!important}
+body #app label.vc109-avrow{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--text)}
+body #app input[type=checkbox]:not(:checked){background:#7d8699!important}
+body #app .vc109-accwrap{opacity:1!important}body #app .card.small.vc109-accwrap,body #app .card.small.vc109-accwrap *{color:var(--text)!important}
+body #app details.vc109-acc>summary{border:2px solid var(--secondary);border-radius:14px;padding:0 12px;background:transparent}
+body #app details.vc109-acc{color:var(--text)!important}body #app details.vc109-acc p,body #app details.vc109-acc li,body #app details.vc109-acc label,body #app details.vc109-acc h2,body #app details.vc109-acc h3{color:inherit}body #app details.vc109-acc p.small{color:var(--text-muted)!important}
+body.older #app input[type=checkbox]:checked{background:#2fb764}
+
+body #app .seqrow{gap:5px;margin:8px 0}body #app .seqbox.shape{padding:2px}
+body #app details.vc109-pass{margin:0;padding:0;border:0!important;background:transparent!important;color:var(--text)!important}body #app details.vc109-pass>summary{border:2px solid var(--secondary);border-radius:14px;padding:0 12px;justify-content:space-between}body #app .card.passage details.vc109-pass small{color:inherit}
+body #app .matrixpairs{gap:5px;margin:8px auto}body #app .matrixpairs .matrixcell{min-height:58px}body #app .matrix3{gap:5px;margin:8px auto}body #app .matrix3 .matrixcell{min-height:58px}
+body #app #opts .opt{unicode-bidi:plaintext;text-align:right}
+
+/* vc110 */
+.vc110-hide{display:none!important}
+#fb .explain>b:focus,#fb .explain>b:focus-visible{outline:none!important;box-shadow:none!important}
+.vc110-small svg{width:240px!important}
+body #app .pbar{background:rgba(255,255,255,.18)!important;box-shadow:inset 0 0 0 1.5px #9094b8}body #app .pbar .fill{background:var(--accent)!important}
+
+html body #app .pd108-mine.pd108-mine b{color:#ffc94d!important}

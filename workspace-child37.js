@@ -1,0 +1,2 @@
+/* Track is server-profile owned. No in-place global state migration between children. */
+(function(){'use strict';if(!window.GAON_WORKSPACE_CHILD37||!window.GAON_STATE_STORE37)throw Error('workspace unavailable');const track=S.track,go=window.goTrack;if(!['kids','older'].includes(track))throw Error('workspace track');window.goTrack=function(value){if(value!==track)throw Error('workspace track immutable');return go(value);};window.goWelcome=function(){go(track);};go(track);})();

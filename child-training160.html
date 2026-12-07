@@ -1,0 +1,41 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; frame-src 'none'; child-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>החבר שלי - Nitzotz</title><link rel="stylesheet" href="local-companion132.css"><link rel="stylesheet" href="practice141.css"><link rel="stylesheet" href="training149.css"><link rel="stylesheet" href="assessment155.css"><style>/* keep in sync with tablet.css */@media (min-width:768px) and (min-height:600px){ body #app{max-width:680px} }</style><style>/* older-sky inline copy: assets are allowlisted by the host */
+body.older{background:linear-gradient(180deg,#bfe5fb 0%,#8fcdf3 100%) fixed;background-color:#9fd3f5;color:#192b41}
+body.older #app{background:transparent;position:relative;z-index:1;padding-bottom:112px}
+
+
+body.older .topbar h1{flex:1;min-width:0;white-space:nowrap;font-size:clamp(13px,4vw,18px);margin:0;padding:4px 0}body.older .topbar{align-items:center;min-height:56px}
+
+#skyband{display:none;position:fixed;left:0;right:0;bottom:0;height:100px;z-index:0;pointer-events:none;overflow:hidden;direction:ltr}
+body.older #skyband{display:block}
+#skyband span{position:absolute;white-space:nowrap;font:italic bold 20px/28px Georgia,"Times New Roman",serif;color:#fff;text-shadow:0 0 2px #3a8fd0,0 0 2px #3a8fd0,0 1px 3px rgba(58,143,208,.6);opacity:0;animation:skyf 13s ease-in-out infinite}
+@keyframes skyf{0%,100%{opacity:0}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){#skyband span{animation:none;opacity:1}}
+body.older .topbar>b{flex:1;min-width:0;white-space:nowrap;font-size:clamp(13px,3.9vw,17px);text-align:center;padding:0 4px}body.older .topbar>.iconbtn,body.older .topbar>.btn{white-space:nowrap;padding-left:10px;padding-right:10px}
+</style></head><body><main id="app"><p role="status">פותחים את האוסף המקומי...</p></main><script src="qtext-ana.js"></script><script src="practice-collection141.js"></script><script src="companion128.js"></script><script src="carpets.js"></script><script src="practice-figures141.js"></script><script src="network32.js"></script><script src="child-practice140.js"></script><script src="companion-guide-current.js"></script><script src="practice58-ui.js"></script><script src="practice141-ui.js"></script><script src="current-games148.js"></script><script src="rain51-ui.js"></script><script src="training149-ui.js"></script><script src="current-assessment154.js"></script><script src="assessment155-ui.js"></script><script src="current-stage159.js"></script><script src="stage160-ui.js"></script><script src="current-knowledge168.js"></script><script src="knowledge168-ui.js"></script><script src="current-learning-games.js"></script><script src="learning-games-ui.js"></script><script src="collection-current.js"></script><script src="collection-current-ui.js"></script><script src="ranking-current.js"></script><script src="local-companion132-start.js"></script><script src="screen-restore84.js"></script><script>(function(){'use strict';
+const F=['x²−5x+6=0','πr²','a³·a⁴=a⁷','√(a²+b²)','∛27 = 3','sin²x+cos²x=1','∑ n = n(n+1)/2','2⁵ = 32','∫ 2x dx = x² + C','a² + b² = c²','7 × 8 = 56','½ + ¼ = ¾','v = d / t','12 ÷ 3 = 4','x + 7 = 15','180° = π rad','√144 = 12'];
+let band=null;
+function pick(used){let f;do{f=F[Math.floor(Math.random()*F.length)];}while(used.includes(f));return f;}
+function place(s,i,used){
+ const W=band.clientWidth,H=band.clientHeight,cols=2,rows=3,cw=W/cols,rh=H/rows;
+ const col=i%cols,row=Math.floor(i/cols);
+ s.textContent=pick(used);used.push(s.textContent);
+ s.style.left='0px';s.style.top='0px';
+ const w=s.offsetWidth,h=s.offsetHeight||28;
+ const dx=(Math.random()<.5?-1:1)*(4+Math.random()*8),dy=(Math.random()<.5?-1:1)*(2+Math.random()*4);
+ const maxX=Math.max(0,cw-w-Math.abs(dx)*1.6-4),minX=dx<0?Math.abs(dx)*1.6:0;
+ const x=col*cw+2+Math.min(maxX,Math.max(minX,Math.random()*maxX));
+ const y=Math.max(6,Math.min(H-h-8,row*rh+Math.random()*Math.max(0,rh-h)));
+ s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',dx+'px');s.style.setProperty('--dy',dy+'px');
+}
+function build(){
+ if(band)return;band=document.createElement('div');band.id='skyband';band.setAttribute('aria-hidden','true');
+ document.body.appendChild(band);
+ const used=[];
+ for(let i=0;i<6;i++){const s=document.createElement('span');band.appendChild(s);s.style.animationDelay=(-(i*2.2))+'s';s.style.animationDuration=(11+Math.random()*4)+'s';band.appendChild(s);
+  s.addEventListener('animationiteration',()=>{const u=[...band.children].filter(x=>x!==s).map(x=>x.textContent);place(s,i,u);});}
+ [...band.children].forEach((s,i)=>place(s,i,used));
+}
+function replace_all(){if(!band||!document.body.classList.contains('older'))return;const used=[];[...band.children].forEach((s,i)=>place(s,i,used));}
+function init(){build();new MutationObserver(replace_all).observe(document.body,{attributes:true,attributeFilter:['class']});window.addEventListener('resize',replace_all);replace_all();}
+if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
+})();</script><script>(function(){function s(){try{document.body.classList.toggle('older',typeof S!=='undefined'&&!!S&&S.track==='older');}catch(e){}}var a=document.getElementById('app')||document.body;new MutationObserver(s).observe(a,{childList:true,subtree:true});s();})();</script></body></html>

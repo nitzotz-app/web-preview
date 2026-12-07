@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src 'none'; child-src 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gaon-cleanup</title>
+</head>
+<body>
+<!-- DISABLED ROUTE: native opens this page only when BuildConfig.PARENT_DELETION_CLEANUP
+     is true (flag default false) AND a durable pending record exists. Static bundled page:
+     no iframes, no external scripts, no network (CSP above + setBlockNetworkLoads).
+     NO inline script: the bootstrap is a bundled file, so script-src 'self' holds.
+     Native calls window.__gaonCleanupStart(ctx) via evaluateJavascript after load:
+     ctx = {request, receiptHash, owner, nonce, childProfileIds, discovery?} where
+     discovery is present only when the record's discovery-complete flag is set.
+     The entry is one-shot. The bridge report is sanitized and device-local. -->
+<div id="cleanup-status" role="status"></div>
+<script src="parent-deletion-cleanup-current.js"></script>
+<script src="cleanup-page-adapter-current.js"></script>
+<script src="cleanup-page-bootstrap-current.js"></script>
+</body>
+</html>

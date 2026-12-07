@@ -1,0 +1,2 @@
+/* Only the separate compile-only NativeDevActivity38 handles these prompts. */
+(function(root){'use strict';root.NativeWorkspace38Launch={supported:()=>root.GAON_NATIVE_MODE36===true&&prompt('gaon-workspace38-supported','')==='synthetic-only',open:context=>{if(prompt('gaon-workspace38-open',JSON.stringify(context))!=='opening')throw Error('native practice did not open');}};})(window);

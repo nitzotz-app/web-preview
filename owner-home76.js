@@ -1,0 +1,1 @@
+(function(root){'use strict';if(!root.GAON_NATIVE_MODE36)return;const b=document.createElement('button');b.className='btn secondary';b.textContent='חזרה לאפליקציה המקומית';b.onclick=()=>root.prompt('gaon-owner-home76','');document.body.insertBefore(b,document.body.firstChild);})(window);

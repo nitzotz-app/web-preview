@@ -1,0 +1,13 @@
+/* parent/account pages use the same calm-night palette as the rest of the app. Loaded after vc109-palette.css, only by parent-account78.html. */
+body #app h2,body #app label,body #app b,body #app summary,body #app p{color:var(--text)!important}
+body #app .small{color:var(--text-muted)!important}
+body #app input{background:var(--white)!important;color:var(--ink)!important}
+body #app details.vc109-more{background:var(--surface)!important;color:var(--text)!important;border:1px solid #4A4F8A!important;border-radius:12px}
+body #app details.vc109-more .card{background:#2D3162!important}
+body #app a,body #app button[onclick*="forgot"]{color:var(--secondary)!important}
+body #app button[onclick*="forgot"]{background:none!important;border:0!important}
+body [data-parent-back78]{background:transparent!important;color:var(--text)!important;border:2px solid var(--secondary)!important}
+body #app .btn.primary{box-shadow:none!important;border-bottom:0!important}
+/* per-child accent: card edge, name and option borders take the child's color */
+body #app .card[data-acc]{box-shadow:inset -5px 0 0 var(--acc)!important}
+body #app .card[data-acc] h3{color:var(--acc)!important}
