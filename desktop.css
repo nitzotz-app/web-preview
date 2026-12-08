@@ -12,6 +12,12 @@ body:not(.older) .tour80-dialog .tour80-count{color:#545975}
   body.vc97-hasnav #app{padding-bottom:40px}
   body #app{max-width:1100px}
   body.vc97-homebody #app{max-width:1100px}
+  /* start and track-pick screens keep a phone-width column; full-width
+     buttons at 1100px read as stretched on a desktop monitor */
+  body.vc105-start #app{max-width:720px}
+  /* launch115 entry overlay is position:fixed inset:0 with a full-width
+     column; keep its column phone-width and centered on desktop */
+  #launch115 .l115s{max-width:480px;width:100%;margin-inline:auto}
   #vc97-nav{top:52px;bottom:0;right:0;left:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:8px;border-top:0;border-left:1px solid #3b3790;padding:16px 12px}
   body{min-height:calc(100vh - 36px)}
   body.peek-off{min-height:100vh}
