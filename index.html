@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="experience14.css">
 <link rel="stylesheet" href="older-sky.css">
 <link rel="stylesheet" href="tablet.css">
-<link rel="stylesheet" href="vc97-skin.css"><link rel="stylesheet" href="vc109-palette.css">
+<link rel="stylesheet" href="vc97-skin.css"><link rel="stylesheet" href="vc109-palette.css"><link rel="stylesheet" href="desktop.css">
 </head>
 <body class="kids">
 <div id="app"></div>
@@ -69,13 +69,15 @@
 <script src="older-home-simplify.js"></script><script src="older-float.js"></script><script src="welcome-entry-current.js"></script><script src="signup-reminder84.js"></script><script src="screen-restore84.js"></script>
 <script src="vc97-nav.js"></script><script src="vc97-home.js"></script><script src="select-fix102.js"></script><script src="first-render103.js"></script><script src="profile103.js"></script><script src="fold103.js"></script><script src="start104.js"></script><script src="planets104.js"></script><script src="sound105.js"></script><script src="account105.js"></script><script src="gate105.js"></script><script src="gender105.js"></script><script src="back105.js"></script><script src="version106.js"></script><script src="navpad104.js"></script><script src="layout105.js"></script><script src="explain106.js"></script><script src="podium106.js"></script><script src="compact106.js"></script><script src="vc107-icons.js"></script><script src="vc107-data.js"></script><script src="vc107-ui.js"></script><script src="vc108-podium.js"></script><script src="vc108-pattern.js"></script><script src="vc108-fit.js"></script><script src="layout106b.js"></script><script src="vc107-fit.js"></script><script src="question-fit111.js"></script><script src="a11y112.js"></script><script src="summary-fit114.js"></script><script src="settings-touch114.js"></script>
 <script src="launch115.js"></script>
+<script src="desktop.js"></script>
 <style>
+body{padding-top:36px}body.peek-off{padding-top:0}
 #peek-banner{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:rgba(22,24,56,.96);color:#C9C7E8;font-family:inherit;font-size:13px;line-height:1.35;text-align:center;padding:5px 34px 5px 34px;direction:rtl;border-bottom:1px solid rgba(127,162,255,.35)}
 #peek-banner b{color:#FFD34D;font-weight:700}
 #peek-banner button{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#C9C7E8;font-size:16px;min-width:44px;min-height:44px;cursor:pointer}
 </style>
-<div id="peek-banner" role="note">תצוגת ניסיון פרטית של ניצוץ בדפדפן • המידע נשמר רק בדפדפן שלך ו<b>לא נשלח לשום מקום</b><button type="button" aria-label="סגירת הבאנר" onclick="try{localStorage.setItem('peek.bannerOff','1')}catch(e){}this.parentNode.remove()">✕</button></div>
-<script>try{if(localStorage.getItem('peek.bannerOff'))document.getElementById('peek-banner').remove();}catch(e){}</script>
+<div id="peek-banner" role="note">תצוגת ניסיון פרטית של ניצוץ בדפדפן • המידע נשמר רק בדפדפן שלך ו<b>לא נשלח לשום מקום</b><button type="button" aria-label="סגירת הבאנר" onclick="try{localStorage.setItem('peek.bannerOff','1')}catch(e){}document.body.classList.add('peek-off');this.parentNode.remove()">✕</button></div>
+<script>try{if(localStorage.getItem('peek.bannerOff')){document.getElementById('peek-banner').remove();document.body.classList.add('peek-off');}}catch(e){}</script>
 
 </body>
 </html>

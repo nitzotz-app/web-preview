@@ -3,7 +3,7 @@
 (function(){
 var APP_PAD='8px',MINTOP=14;
 function sp(){var e=document.getElementById('local-avatar-space-current')||document.getElementById('device-avatar-space-current');return e&&getComputedStyle(e).display!=='none'?e:null;}
-function bar(){var n=document.getElementById('vc97-nav');return n&&getComputedStyle(n).display!=='none'&&n.offsetHeight?n:null;}
+function bar(){if(window.matchMedia&&matchMedia('(min-width:1024px)').matches)return null;var n=document.getElementById('vc97-nav');return n&&getComputedStyle(n).display!=='none'&&n.offsetHeight?n:null;}
 function setp(el,p,v){if(el.style.getPropertyValue(p)!==v){el.style.setProperty(p,v,'important');return true;}return false;}
 function sync(){try{var ch=false,a=document.getElementById('app'),s=sp();if(!a)return;
  var after=s&&(s.getBoundingClientRect().top>=a.getBoundingClientRect().bottom-2);

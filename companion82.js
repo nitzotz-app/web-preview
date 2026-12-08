@@ -2,7 +2,7 @@
  * One initial selection free. Extra unlocks stay disabled until approved rates/prices and verified earn route.
  */
 (function(root){'use strict';if(!root.GAON_CHILD82)return;
-const cast=[{id:'concept-jerboa-v1',he:'ירבוע סקרן',ar:'يربوع فضولي',symbol:'✦'},{id:'concept-turtle-v1',he:'צב חוקר',ar:'سلحفاة مستكشفة',symbol:'❋'},{id:'concept-owl-v1',he:'ינשוף מגלה',ar:'بومة مستكشفة',symbol:'✧'}];
+const cast=[{id:'concept-owl-v1',he:'ינשוף מגלה',ar:'بومة مستكشفة',symbol:'✧'},{id:'concept-jerboa-v1',he:'ירבוע סקרן',ar:'يربوع فضولي',symbol:'✦'},{id:'concept-turtle-v1',he:'צב חוקר',ar:'سلحفاة مستكشفة',symbol:'❋'}];
 const ar=()=>S.settings28?.language==='ar',say=(h,a)=>ar()?a:h;
 function collection(){const c=S.companion82;if(c===undefined)return{version:1,owned:[],selected:null,hidden:false};if(!c||c.version!==1||!Array.isArray(c.owned)||c.owned.some(x=>typeof x!=='string')||typeof c.hidden!=='boolean'||c.selected!==null&&!c.owned.includes(c.selected))throw Error('invalid companion collection');return c;}
 root.chooseCompanion82=function(id){if(S.track!=='kids'||!cast.some(x=>x.id===id))return;const c=collection();if(c.owned.length&&!c.owned.includes(id))return;const next=JSON.parse(JSON.stringify(c));if(!next.owned.length)next.owned.push(id);next.selected=id;S.companion82=next;if(!save())return;goCompanion82();};

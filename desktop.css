@@ -1,0 +1,38 @@
+/* Web preview desktop layer. Active only at 1024px and wider.
+   Phone and tablet layouts stay exactly as shipped (tablet.css owns 768-1023px). */
+
+/* Quick fix, all widths: the tour heading inherited white text from the kids
+   skin and sat on the tour's white card. Force the card's own dark ink. */
+body:not(.older) .tour80-dialog h2{color:#23283e}
+body:not(.older) .tour80-dialog .tour80-count{color:#545975}
+
+@media (min-width:1024px){
+  /* right side rail instead of the bottom bar */
+  body.vc97-hasnav{padding-right:232px}
+  body.vc97-hasnav #app{padding-bottom:40px}
+  body #app{max-width:1100px}
+  body.vc97-homebody #app{max-width:1100px}
+  #vc97-nav{top:52px;bottom:0;right:0;left:auto;width:232px;flex-direction:column;justify-content:flex-start;gap:8px;border-top:0;border-left:1px solid #3b3790;padding:16px 12px}
+  body{min-height:calc(100vh - 36px)}
+  body.peek-off{min-height:100vh}
+  body.older #vc97-nav{border-left:1px solid #7fb8e6}
+  #vc97-nav button{flex:none;width:100%;min-height:52px;font-size:16px;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 14px;text-align:right}
+
+  /* topic maps breathe on a wide screen */
+  .topicgrid{grid-template-columns:repeat(3,1fr)}
+
+  /* home: cards capped and centered, top buttons grouped, no dead back button */
+  body.vc97-homebody #app>*{max-width:720px;margin-inline:auto}
+  body.vc97-homebody #app>.topbar{justify-content:center;gap:14px}
+  body.vc97-homebody #app>.topbar .iconbtn:first-child{display:none}
+
+  /* practice progress: visible orange fill from the first question */
+  .pbar .fill{background:#ff8a4a}
+
+  /* question answers: 2x2 grid with key numbers. The wrapper div is added
+     by desktop.js only at this width, so phone markup is unchanged. */
+  .optgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0;counter-reset:opt}
+  .optgrid .opt{margin:0;position:relative;padding-right:52px;counter-increment:opt}
+  .optgrid .opt::before{content:counter(opt);position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;background:rgba(106,90,224,.12);color:#6a5ae0;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  body:not(.older) #app .optgrid .opt::before{background:#14123d;color:#8a82ff}
+}
