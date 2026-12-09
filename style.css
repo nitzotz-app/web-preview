@@ -67,6 +67,7 @@ body.older .opt:disabled{color:#e8eaed;opacity:1}
 .shapeglyph.qmark{font-size:clamp(16px,6vw,26px);font-weight:800;color:#b08900;display:flex;align-items:center;justify-content:center;width:clamp(22px,8vw,34px);height:clamp(22px,8vw,34px)}
 .flowarrow{flex:0 0 auto;opacity:.8}
 .seqbox{padding:6px 7px;min-width:0}
+.seqbox{display:inline-flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
 .ticon{display:inline-block;vertical-align:middle}
 .ticon svg{display:block}
 .statline{display:flex;align-items:center;justify-content:center;gap:6px}
