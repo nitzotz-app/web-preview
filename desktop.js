@@ -30,10 +30,12 @@
       });
       flush();
     });
+
   }
   var lastMetuk='';
   function enhance(){
     wrapOpts();
+    calmHome();
     if(!mq.matches)return;var a=app();if(!a)return;
     /* progress: fill starts at question 1, and "X of Y" stays on the feedback screen */
     var m=a.querySelector('.small.center');
@@ -49,6 +51,37 @@
       if(pb){var d=document.createElement('div');d.className='small center';d.textContent=lastMetuk;pb.insertAdjacentElement('afterend',d);}
     }
   }
+  /* The one-window fitters (vc107-fit, vc108-fit, summary-fit114) shrink or hide
+     game pictures, topic icons and answer padding so a screen fits a phone.
+     On a desktop window that is never needed: undo those classes as soon as they
+     are added. Layout-only; s108q/s108list (the test question list) are kept. */
+  var FIT=/^(g108[a-z]|t108[a-z]|s108[a-c]?|q108[a-z]|f107[a-z]|sf114[a-z])$/;
+  function isWeb(){return document.documentElement.classList.contains('is-web');}
+  function unfit(){
+    if(!mq.matches||!isWeb())return;
+    var cl=document.body.classList,rm=[];
+    for(var i=0;i<cl.length;i++){if(FIT.test(cl[i]))rm.push(cl[i]);}
+    if(rm.length)cl.remove.apply(cl,rm);
+  }
+
+  function watchFit(){
+    unfit();
+    new MutationObserver(unfit).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }
+  if(document.body)watchFit();else document.addEventListener('DOMContentLoaded',watchFit);
+
+  /* Home: layout105 spreads the mascot strip over the free window height so a phone
+     screen looks full. On a tall desktop window that floats it far from the cards,
+     so keep it a fixed 24px under the content (runs after layout105's own passes). */
+  function calmHome(){
+    if(!mq.matches||!isWeb()||!document.body.classList.contains('vc97-homebody'))return;
+    var d=document.querySelector('#local-avatar-dock-current,#device-avatar-dock-current');
+    if(!d)return;
+    if(d.style.getPropertyValue('margin-top')!=='24px')d.style.setProperty('margin-top','24px','important');
+    if(d.style.getPropertyValue('margin-bottom')!=='0px')d.style.setProperty('margin-bottom','0px','important');
+  }
+  window.addEventListener('resize',function(){setTimeout(calmHome,700);});
+  window.addEventListener('load',function(){setTimeout(calmHome,700);});
   var tok=0;
   function enhanceLater(){var t=++tok;[250,800].forEach(function(ms){setTimeout(function(){if(t===tok)enhance();},ms);});}
   function boot(){
@@ -63,6 +96,7 @@
      Never while typing, and only on a question screen. */
   document.addEventListener('keydown',function(e){
     if(!mq.matches)return;
+
     var t=e.target;
     if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
     var dlg=document.querySelector('.tour80-dialog,.vc97-modal');
