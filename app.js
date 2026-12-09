@@ -233,7 +233,7 @@ function showQuestion(q, idx, total, isTest) {
     window.__cur = q;
     const isKids = S.track === 'kids';
     if (window.resumeTimed25) resumeTimed25({question:true,test:true}); // v85: resume ONLY this session's clocks, bound to the item being shown
-    const prog = Math.round(idx / total * 100);
+    const prog = Math.min(100, Math.round((idx + 1) / total * 100));
     const stageLbl = (!isTest && S.session && S.session.stage && S.session.level) ? ' · רמה ' + levelName(S.session.level) : '';
     view(topbar(isTest ? (isKids ? 'משחק כוכבים' : 'סימולציה') : (S.topic ? 'תרגול: ' + S.topic + stageLbl : 'תרגול'), 'goHome()') +
         `<div class="pbar"><div class="fill" style="width:${prog}%"></div></div>
